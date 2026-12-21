@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f4f6f7">
+  <title>ATLAS — Interactive Science Facility</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="importmap">
+    {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.module.js"}}
+  </script>
+</head>
+<body>
+  <div id="app">
+    <canvas id="world" aria-label="Interactive 3D science facility"></canvas>
+    <div id="loading" class="loading">
+      <div class="loader-orbit"><i></i><i></i><i></i></div>
+      <div class="loading-title">ATLAS</div>
+      <div class="loading-sub">PREPARING YOUR FACILITY</div>
+      <div class="loadbar"><span></span></div>
+    </div>
+
+    <header class="topbar">
+      <div class="brand"><div class="brand-symbol"><span></span><span></span><span></span></div><div><b>ATLAS</b><small>SCIENCE FACILITY</small></div></div>
+      <div class="location-pill"><span class="status-dot"></span><span id="locationName">CENTRAL ATRIUM</span></div>
+      <div class="top-actions">
+        <button id="helpBtn" class="top-button" aria-label="Help">?</button>
+        <button id="resetView" class="top-button">RESET VIEW</button>
+      </div>
+    </header>
+
+    <div class="crosshair" id="crosshair"><i></i><b></b></div>
+    <div class="world-hint" id="worldHint">LOOK AROUND · APPROACH AN EXHIBIT TO EXPLORE</div>
+
+    <section class="welcome-panel glass-panel" id="welcomePanel">
+      <div class="eyebrow">WELCOME TO YOUR RESEARCH CAMPUS</div>
+      <h1>Curiosity<br><em>has a place.</em></h1>
+      <p>Explore four scientific worlds. Walk through the facility, approach an exhibit and interact with the science around you.</p>
+      <div class="welcome-meta"><span>04 DEPARTMENTS</span><span>INTERACTIVE 3D WORLD</span></div>
+      <button id="enterBtn" class="primary-button">ENTER FACILITY <span>↗</span></button>
+    </section>
+
+    <section class="department-card glass-panel hidden" id="departmentCard">
+      <button class="back-button" id="returnAtrium">← CENTRAL ATRIUM</button>
+      <div class="eyebrow" id="departmentCode">DEPARTMENT 01 / 04</div>
+      <h2 id="departmentTitle">Chemistry</h2>
+      <p id="departmentDescription"></p>
+      <div class="department-note"><span class="status-dot"></span> LABORATORY SYSTEMS ONLINE</div>
+    </section>
+
+    <div class="interaction-label hidden" id="interactionLabel">
+      <span id="interactionName">Molecular model</span>
+      <small id="interactionAction">CLICK TO INTERACT</small>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <div class="controls-hud" id="controlsHud">
+      <div class="control-help"><b>MOVE</b><span>W A S D</span><i></i><b>LOOK</b><span>MOUSE</span><i></i><b>INTERACT</b><span>LEFT CLICK</span></div>
+      <div class="touch-controls" id="touchControls">
+        <div class="joystick" id="moveStick"><div class="stick-base"></div><div class="stick-knob"></div><label>MOVE</label></div>
+        <div class="hand-controls">
+          <div class="joystick look-stick" id="lookStick"><div class="stick-base"></div><div class="stick-knob"></div><label>HAND</label></div>
+          <button id="grabButton" class="round-control">GRAB</button>
+          <button id="useButton" class="round-control use-control">USE</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="help-overlay hidden" id="helpOverlay">
+      <div class="help-dialog glass-panel">
+        <button class="dialog-close" id="closeHelp">×</button>
+        <div class="eyebrow">FIELD GUIDE / 001</div>
+        <h2>Explore by interacting.</h2>
+        <p><b>Tablet:</b> use the left joystick to move. Use the right joystick to guide your hand. Tap GRAB to hold nearby objects and USE to activate exhibits.</p>
+        <p><b>Keyboard and mouse:</b> WASD to move, mouse to look, left-click to use, and hold right-click to guide your right hand. Hold E or left-click on a highlighted object to grab it.</p>
+        <p>Approach a department exhibit and select its floating label to enter that laboratory. You can return to the atrium using the panel at the left.</p>
+        <button class="primary-button" id="closeHelpButton">GOT IT <span>↗</span></button>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
