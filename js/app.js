@@ -354,3 +354,8 @@ try {
       '<div class="loading-sub">FACILITY ERROR — PLEASE REFRESH</div>';
   }
 }
+const loadingScreen = document.getElementById('loading');
+
+if (loadingScreen) {
+  loadingScreen.style.display = 'none';
+}
